@@ -40,19 +40,18 @@ function displayNotes() {
 
 displayNotes();
 
-if (darkModeEnabled) {
-  document.body.classList.add("dark-mode");
-}
-
 let darkModeEnabled =
   JSON.parse(localStorage.getItem("darkModeEnabled")) || false;
 
 const darkModeToggle = document.getElementById("darkModeToggle");
 
+if (darkModeEnabled) {
+  document.body.classList.add("dark-mode");
+}
+
 function toggleDarkMode() {
-  const body = document.body;
-  body.classList.toggle("dark-mode");
-  darkModeEnabled = !darkModeEnabled;
+  darkModeEnabled = darkModeToggle.checked;
+  document.body.classList.toggle("dark-mode", darkModeEnabled);
   localStorage.setItem("darkModeEnabled", JSON.stringify(darkModeEnabled));
 }
 
